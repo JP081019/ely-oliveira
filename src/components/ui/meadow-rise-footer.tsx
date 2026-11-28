@@ -32,7 +32,7 @@ const ELY_PALETTE: MeadowPalette = {
 // Adapted from the original Meadow Rise supplied by João Pedro. The seeded
 // crest, slope lighting, noise, buffered ridge painter, mist and arrival
 // choreography are retained. No demo newsletter, petals or stock assets.
-export default function MeadowRiseFooter({ name, brandHref = "#inicio", logo, heading, subheading, phone, cta, tagline, columns = [], socials = [], socialTitle = "Acompanhe", copyright, legal = [], palette, seed = 3, mist = .3, drift = .35, interactive = true, scrollParallax = true, height = "1000px", heroHeight = "clamp(540px, 70svh, 700px)", maxWidth = "1320px", fontFamily = "var(--font-body)", serifFamily = "var(--font-display)", className = "", children }: MeadowRiseFooterProps) {
+export default function MeadowRiseFooter({ name, brandHref = "#inicio", logo, heading, subheading, phone, cta, tagline, columns = [], socials = [], socialTitle = "Acompanhe", copyright, legal = [], palette, seed = 3, mist = .3, drift = .35, interactive = true, scrollParallax = true, height = "1000px", heroHeight = "clamp(460px, 62svh, 590px)", maxWidth = "1320px", fontFamily = "var(--font-body)", serifFamily = "var(--font-display)", className = "", children }: MeadowRiseFooterProps) {
   const rootRef = React.useRef<HTMLElement>(null), heroRef = React.useRef<HTMLDivElement>(null), canvasRef = React.useRef<HTMLCanvasElement>(null);
   const [inView, setInView] = React.useState(false);
   const colors = React.useMemo(() => ({ ...ELY_PALETTE, ...palette }), [palette]);
@@ -114,12 +114,20 @@ export default function MeadowRiseFooter({ name, brandHref = "#inicio", logo, he
       if (stopped || document.hidden || !near) return;
       if (building < specs.length) work();
       if (visible && seenAt === null) seenAt = now;
-      if (revealAt === null && seenAt !== null && building >= specs.length) { revealAt = reducedQuery.matches ? now - 10000 : now; root!.dataset.sceneReady = "true"; setInView(true); }
+      if (revealAt === null && seenAt !== null && building >= specs.length) {
+        revealAt = reducedQuery.matches ? now - 10000 : now;
+        setInView(true);
+      }
       if (visible) {
         const pointer = interactive && fineQuery.matches && !reducedQuery.matches;
         px += ((pointer ? tx : 0) - px) * .06; py += ((pointer ? ty : 0) - py) * .06;
         const targetK = scrollParallax && !reducedQuery.matches ? mrfArrival(root!.getBoundingClientRect().top, root!.offsetHeight, innerHeight) : 1; k += (targetK - k) * .1;
-        if (now - last >= 33 || reducedQuery.matches) { draw(now); last = now; }
+        const ready = building >= specs.length && !root!.dataset.sceneReady;
+        if (ready || now - last >= 33 || reducedQuery.matches) {
+          draw(now);
+          last = now;
+          if (ready) root!.dataset.sceneReady = "true";
+        }
         const intro = !reducedQuery.matches && (revealAt === null || now - revealAt < 2600), easing = Math.abs(tx - px) > .002 || Math.abs(ty - py) > .002 || Math.abs(targetK - k) > .002;
         const ambient = !reducedQuery.matches && !mobileQuery.matches && mist > 0 && drift > 0;
         if (building < specs.length || intro || ambient || (!reducedQuery.matches && easing)) frame = requestAnimationFrame(tick);

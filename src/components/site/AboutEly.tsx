@@ -2,6 +2,7 @@ import Image from "next/image";
 import { aboutContent } from "@/content/ely";
 import { siteConfig } from "@/lib/site-config";
 import { StoryContinuation } from "./StoryContinuation";
+import { InstagramReel } from "./InstagramReel";
 
 export function AboutEly() {
   return (
@@ -28,6 +29,7 @@ export function AboutEly() {
             <p>{aboutContent.blessing}</p>
             <p className="story-signature">Ely Oliveira</p>
           </StoryContinuation>
+          <InstagramReel {...aboutContent.video} />
         </div>
       </div>
       <span className="chapter-thread" aria-hidden="true" />

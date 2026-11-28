@@ -11,6 +11,8 @@ import { FloatingNavigation, type NavigationItem } from "@/components/site/Float
 import { ElyFooter } from "@/components/site/ElyFooter";
 import { JPCreativeSignature } from "@/components/site/JPCreativeSignature";
 import { MotionOrchestrator } from "@/components/site/MotionOrchestrator";
+import { TestimonialsSection } from "@/components/site/TestimonialsSection";
+import { ClosingCall } from "@/components/site/ClosingCall";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -26,5 +28,24 @@ export default function Home() {
     { id: "contato", label: "Contato", icon: "whatsapp" },
   ];
   const schema = { "@context": "https://schema.org", "@type": "Person", name: siteConfig.name, jobTitle: siteConfig.profession, url: siteConfig.url, sameAs: [siteConfig.instagram, siteConfig.facebook] };
-  return <><FloatingNavigation items={items} /><main id="conteudo"><Hero hasStory={story} />{story ? <AboutEly /> : null}{trg ? <TRGExperience hasAttendance={attendance} /> : null}{attendance ? <AttendanceSection /> : null}{qualifications ? <QualificationsSection /> : null}{faq ? <FAQSection /> : null}</main><ElyFooter items={items} showEditorialCopy={canDisplay(footerContent.status)}><div className="signature-row"><span>Com acolhimento, Ely Oliveira.</span><JPCreativeSignature /></div></ElyFooter><MotionOrchestrator /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} /></>;
+  return (
+    <>
+      <FloatingNavigation items={items} />
+      <main id="conteudo">
+        <Hero hasStory={story} />
+        {story ? <AboutEly /> : null}
+        {trg ? <TRGExperience /> : null}
+        {attendance ? <AttendanceSection /> : null}
+        {qualifications ? <QualificationsSection /> : null}
+        <TestimonialsSection />
+        {faq ? <FAQSection /> : null}
+        {canDisplay(footerContent.status) ? <ClosingCall /> : null}
+      </main>
+      <ElyFooter items={items} showEditorialCopy={canDisplay(footerContent.status)}>
+        <div className="signature-row"><span>Com acolhimento, Ely Oliveira.</span><JPCreativeSignature /></div>
+      </ElyFooter>
+      <MotionOrchestrator />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+    </>
+  );
 }

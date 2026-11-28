@@ -15,9 +15,11 @@ export function Hero({ hasStory }: { hasStory: boolean }) {
         <div className="hero-composition">
           <div className="hero-copy">
             <p className="hero-kicker"><span className="gold-rule" />Um espaço de acolhimento</p>
-            <h1 id="hero-title">{showDraft ? <><span>{heroContent.heading[0]}</span><span className="hero-title-outline">{heroContent.heading[1]}</span></> : <>Ely Oliveira.<br />Terapeuta emocional.</>}</h1>
+            <h1 id="hero-title" className={showDraft ? "hero-offer-title" : undefined}>
+              {showDraft ? <><span>{heroContent.heading[0]}</span>{" "}<span className="hero-title-outline">{heroContent.heading[1]}</span></> : <>Ely Oliveira.<br />Terapeuta emocional.</>}
+            </h1>
             <p className="hero-description">{showDraft ? heroContent.description : "Atendimento 100% online. Converse diretamente com Ely e conheça a proposta do atendimento."}</p>
-            <ContactLink location="hero" />
+            <ContactLink location="hero">{showDraft ? heroContent.cta : undefined}</ContactLink>
             <div className="hero-note"><SiteIcon name="camera-video" size={17} /><span>Atendimento 100% online</span></div>
           </div>
           <div className="hero-visual">

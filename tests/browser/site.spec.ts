@@ -32,7 +32,8 @@ test("conteúdo completo, navegação, FAQ e documentos privados", async ({ page
   const wa = page.locator('a[href="https://wa.me/5531997779876"]');
   expect(await wa.count()).toBeGreaterThanOrEqual(5);
   for (const link of await wa.all()) await expect(link).toHaveAttribute("rel", /noopener/);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  const expectIndex = process.env.TEST_EXPECT_INDEX === "true";
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", expectIndex ? /^index/ : /noindex/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.terapiaely.com.br");
   expect((await request.get("/diplomas/psicologia-clinica.jpeg")).status()).toBe(404);
   expect((await request.get("/.private/diplomas/psicologia-forense.jpeg")).status()).toBe(404);
@@ -41,7 +42,8 @@ test("conteúdo completo, navegação, FAQ e documentos privados", async ({ page
   const oldPolicy = await request.get("/privacidade", { maxRedirects: 0 });
   expect(oldPolicy.status()).toBe(308);
   expect(oldPolicy.headers().location).toBe("/politica-de-privacidade");
-  const robots = await (await request.get("/robots.txt")).text(); expect(robots).toContain("Disallow: /");
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain(expectIndex ? "Allow: /" : "Disallow: /");
   expect(errors).toEqual([]);
 });
 

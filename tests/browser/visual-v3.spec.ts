@@ -11,7 +11,7 @@ test("V3 preserva sete seções no HTML e suas âncoras", async ({ page, request
   await page.goto("/");
   await page.getByRole("button", { name: "Rejeitar opcionais", exact: true }).first().click();
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("h1")).toContainText("Um olhar cuidadoso");
+  await expect(page.locator("h1")).toContainText("Encontre um caminho para cuidar das suas emoções");
   const missing = await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.getAttribute("href")!.slice(1)).filter(id => id && !document.getElementById(id)));
   expect(missing).toEqual([]);
   for (const id of ids) await expect(page.locator(`#${id}`)).toBeVisible();

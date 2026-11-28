@@ -4,6 +4,7 @@ import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "@fontsource-variable/montserrat";
 import "./globals.css";
 import "./theme-v3.css";
+import "./offer-v4.css";
 import { siteConfig, isReview } from "@/lib/site-config";
 import { CookiePreferences } from "@/components/site/CookiePreferences";
 import { AnalyticsGate } from "@/components/site/AnalyticsGate";

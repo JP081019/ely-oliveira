@@ -2,9 +2,9 @@ import type { ContentStatus } from "@/lib/site-config";
 
 export const heroContent = {
   status: "approved" as ContentStatus,
-  heading: ["Um olhar cuidadoso", "para a sua história."],
-  description: "Conheça uma trajetória marcada pelo acolhimento, pela perseverança e pelo desejo de ajudar outras pessoas.",
-  cta: "Conversar com Ely",
+  heading: ["Encontre um caminho para cuidar das suas emoções", "e lidar com experiências difíceis."],
+  description: "Conheça o atendimento emocional online de Ely Oliveira, com a abordagem TRG, acolhimento e respeito à sua história.",
+  cta: "Quero dar o primeiro passo",
 };
 
 export const aboutContent = {
@@ -33,6 +33,11 @@ export const aboutContent = {
   ],
   finalEmphasis: "Eu entendo o quanto pode ser difícil. Também já precisei encontrar forças para recomeçar.",
   blessing: "Seja bem-vindo(a). Que Deus abençoe sua caminhada.",
+  video: {
+    title: "Conheça mais sobre minha trajetória",
+    description: "Neste vídeo, conto um pouco sobre mim e minha trajetória.",
+    url: "https://www.instagram.com/reel/DgGYMHJvpAM/",
+  },
 };
 
 export const trgContent = {
@@ -42,21 +47,42 @@ export const trgContent = {
   detail: "Um processo de escuta e reprocessamento emocional que considera a história, as experiências e o ritmo de cada pessoa.",
   stages: ["Experiências", "Compreensão", "Continuidade"],
   caption: "Representação artística de conexões e caminhos emocionais.",
-  cta: "Conheça o atendimento",
+  cta: "Quero conhecer o atendimento",
+  protocols: [
+    { name: "Cronológico", description: "Revê experiências da história de vida em ordem cronológica." },
+    { name: "Somático", description: "Explora sensações corporais associadas a experiências emocionais." },
+    { name: "Temático", description: "Trabalha temas específicos ou recorrentes na história da pessoa." },
+    { name: "Futuro", description: "Aborda medos e preocupações sobre situações futuras." },
+    { name: "Potencialização", description: "Propõe visualizar objetivos e reconhecer recursos pessoais para buscá-los." },
+  ],
+};
+
+type ConfirmedDetail = { status: ContentStatus; text: string };
+type CommercialDetails = Partial<Record<
+  "sessionPrice" | "payment" | "packages" | "duration" | "scheduling" | "cancellation",
+  ConfirmedDetail
+>>;
+
+export const attendanceDetails: CommercialDetails = {};
+export const initialConversation: ConfirmedDetail = {
+  status: "pending",
+  text: "Primeira conversa de 15 minutos sem custo.",
 };
 
 export const attendanceContent = {
   status: "approved" as ContentStatus,
-  title: "Atendimento online, com acolhimento e respeito à sua história.",
+  title: "Como funciona o atendimento com Ely?",
   paragraphs: [
     "O atendimento de Ely Oliveira é realizado 100% online, permitindo que você participe de um lugar reservado e confortável.",
     "A abordagem utilizada é a Terapia de Reprocessamento Generativo (TRG), que propõe trabalhar experiências emocionais e suas relações com sentimentos e comportamentos atuais.",
     "Durante o processo, você recebe orientações de acordo com a abordagem e pode compartilhar suas experiências respeitando seus limites.",
     "Cada pessoa possui uma história diferente. Por isso, a quantidade de sessões e o acompanhamento são avaliados individualmente, sem promessa de resultados em um prazo determinado.",
   ],
-  question: "Quer saber mais sobre o atendimento?",
-  invitation: "Entre em contato pelo WhatsApp e converse diretamente com Ely.",
-  cta: "Tirar minhas dúvidas pelo WhatsApp",
+  values: "Para conhecer os valores e as condições do atendimento, entre em contato diretamente com Ely pelo WhatsApp.",
+  question: "Dê o primeiro passo com tranquilidade.",
+  invitation: "Entre em contato para esclarecer suas dúvidas, entender como funciona o atendimento e conhecer as condições antes de decidir.",
+  questionsCta: "Quero tirar minhas dúvidas",
+  cta: "Quero falar com a Ely",
 };
 
 export const qualificationsContent = {
@@ -116,9 +142,28 @@ export const faqContent = {
         "Entre em contato pelo WhatsApp para conhecer a proposta e esclarecer como funciona o acompanhamento.",
       ],
     },
+    {
+      question: "Como posso saber os valores?",
+      paragraphs: ["Você pode entrar em contato diretamente com Ely para conhecer os valores e as condições antes de decidir pelo atendimento."],
+    },
+    {
+      question: "Posso esclarecer minhas dúvidas antes de começar?",
+      paragraphs: ["Sim. Você pode conversar com Ely pelo WhatsApp para saber mais sobre o funcionamento do atendimento."],
+    },
+    {
+      question: "O atendimento é online?",
+      paragraphs: ["Sim. O atendimento de Ely Oliveira é realizado totalmente online."],
+    },
   ],
   ctaTitle: "Ainda tem dúvidas?",
   ctaText: "Converse com Ely Oliveira pelo WhatsApp e conheça melhor seu atendimento.",
+  cta: "Quero esclarecer minhas dúvidas",
+};
+
+export const closingContent = {
+  title: "Seu próximo passo pode começar com uma conversa.",
+  description: "Conheça o atendimento de Ely Oliveira, esclareça suas dúvidas e descubra se essa proposta faz sentido para você.",
+  cta: "Quero dar o primeiro passo",
 };
 
 export const footerContent = {
@@ -126,4 +171,5 @@ export const footerContent = {
   heading: "O cuidado pode começar com uma conversa.",
   subheading: "Conheça o atendimento de Ely Oliveira e descubra como dar o próximo passo.",
   tagline: "Acolhimento, escuta e respeito à sua história.",
+  cta: "Começar uma conversa pelo WhatsApp",
 };
